@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offcanvas Sidebar with Hamburger Icon</title>
+    <!-- Bootstrap CSS link -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        /* General Body Styling */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background-color: #004d99;
+            padding: 15px 20px;
+        }
+
+        .navbar h2 {
+            color: white;
+            font-size: 24px;
+            margin: 0;
+        }
+
+        .navbar-toggler-icon {
+            background-color: white;
+        }
+
+        .nav-button button {
+            background-color: #ff9900;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .nav-button button:hover {
+            background-color: #cc7a00;
+        }
+
+        /* Offcanvas Sidebar Styling */
+        .offcanvas {
+            background-color: #003366;
+            color: white;
+            width: 250px;
+            padding: 20px;
+        }
+
+        .offcanvas-header {
+            background-color: #004d99;
+            color: white;
+            border-bottom: 1px solid #fff;
+        }
+
+        .offcanvas-body a {
+            color: #ffcc00;
+            text-decoration: none;
+            font-size: 18px;
+            display: block;
+            margin: 10px 0;
+        }
+
+        .offcanvas-body a:hover {
+            color: #ff9900;
+        }
+
+        /* Image Styling - Reduced Size */
+        .atm-photo img {
+            width: 450px; /* Reduced width */
+            height: 580px; /* Reduced height */
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin: 0 auto; /* Centering the image */
+            
+        }
+
+        /* Footer Styling */
+        .footer {
+            background-color: #003366;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+
+        .btn-close {
+            background-color: transparent;
+            border: none;
+            font-size: 30px;
+            color: white;
+        }
+
+        .threedot button {
+            background-color: #ff9900;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .threedot button:hover {
+            background-color: #cc7a00;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Offcanvas Sidebar -->
+    <div class="offcanvas offcanvas-start" id="demo">
+        <div class="offcanvas-header">
+            <h5>Menu</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <a href="/front/">Home</a>
+            <a href="/about/">About Us</a>
+            <a href="/contact/">Contact Us</a>
+            <a href="/privacy/">Help</a>
+            <a href="/accounts/">Account Details</a>
+            <a href="/payments/">Payments</a>
+            <a href="/viewtransaction/">View Transactions</a>
+        </div>
+    </div>
+
+    <!-- Navbar with Hamburger Icon -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <div class="threedot">
+                <button class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#demo">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <div class="navbar-nav">
+                <h2>Fingerprint Based ATM System</h2>
+            </div>
+
+            <div class="nav-button">
+                <a href="/front/"> 
+                    <button class="btn btn-primary" id="loginbtn"onclick="logout()">Logout</button>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ATM Photo Section -->
+    <div class="atm-photo">
+        <img src="/media/image/fingerprint.png" alt="Fingerprint Image">
+    </div>  
+
+    <!-- Footer Section -->
+    <div class="footer">
+        <p>&copy; 2025 Fingerprint ATM System. All Rights Reserved.</p>
+    </div>
+
+    <!-- Bootstrap JS and Popper.js links -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+
+</body>
+<script>
+    // Function to remove a cookie by setting its expiration date to the past
+    function logout() {
+        const cookiesToRemove = ['id', 'email', 'pin', 'fingerprint'];
+        // Loop through each cookie name and remove it
+        cookiesToRemove.forEach(function (cookie) {
+            document.cookie = cookie + "=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+        });
+        // Optionally, redirect after logout
+        alert('You have logged out successfully!');
+        window.location.href = '/login/';
+    }
+</script>
+
+</html>

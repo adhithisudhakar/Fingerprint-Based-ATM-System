@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Login Validation</title>
+  <style>
+    input { margin:5px; }
+    .msg { color:red; }
+    background_color:red;
+  </style>
+</head>
+<body>
+
+<h3>Login Form</h3>
+Username: <input type="text" id="user"><br>
+Password: <input type="password" id="pass"><br>
+<button onclick="checkLogin()">Login</button>
+<p id="result" class="msg"></p>
+
+<script>
+function checkLogin() {
+  var u = document.getElementById("user").value;
+  var p = document.getElementById("pass").value;
+  var msg = document.getElementById("result");
+
+  var users = ["admin", "user"];
+  var passwords = ["123", "abc"];
+
+  if(u == "" || p == "") {
+    msg.innerHTML = "Enter username and password";
+    return;
+  }
+
+  for(var i=0; i<users.length; i++) {
+    if(u == users[i] && p == passwords[i]) {
+      msg.style.color = "green";
+      msg.innerHTML = "Login Successful";
+      return;
+    }
+  }
+
+  msg.innerHTML = "Invalid Login";
+}
+</script>
+
+</body>
+</html>

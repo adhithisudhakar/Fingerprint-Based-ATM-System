@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+
+         body {
+            margin: 0;
+            padding: 0;
+            background-image: url('/media/image/atm-background.jpg');
+            background-size: cover;
+            background-position: center;
+            font-family: 'Arial', sans-serif;
+            color: #333;
+        }
+
+        /* Navbar Styling */
+        nav {
+            background: linear-gradient(45deg, #3498db, #8e44ad); /* Blue to Purple Gradient */
+            padding: 20px 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Logo Styling (Left Corner) */
+        .nav-logo img {
+            width: 85px;
+            height: 70px;
+            border-radius: 50%;
+        }
+
+        /* Title Styling (Center) */
+        .nav-title {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+            flex-grow: 1;
+        }
+
+        /* Buttons Styling (Right Corner) */
+        .nav-button {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .nav-button a {
+            text-decoration: none;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        /* Common button color for both Login and Signup */
+        .btn-custom {
+            background-color:#3498db;
+            color: white;
+            border: none;
+        }
+
+        .btn-custom:hover {
+            background-color: #e5533c;
+            cursor: pointer;
+        }
+        
+        /* Signup Form Box Styling */
+        .login {
+            margin: 50px auto;
+            padding: 30px;
+            max-width: 400px;
+            background-color: #f0f8ff; /* Light Blue Background Color for the Signup Box */
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border: 2px solid #3498db; /* Blue Border around the Signup Box */
+        }
+
+        .login h1 {
+            text-align: center;
+            color: #3498db;
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+
+        .input-box {
+            margin-bottom: 20px;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #f8f9fa;
+            transition: border-color 0.3s;
+        }
+
+        .input-box input:focus {
+            border-color: #3498db;
+        }
+
+        .input-box-input input {
+            padding: 10px;
+        }
+
+        .signup-link p {
+            text-align: center;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        .signup-link a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+
+        .btns {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            background-color: #3498db;
+            border: none;
+            color: white;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btns:hover {
+            background-color: #2980b9;
+        }
+
+    </style>
+
+</head>
+
+<body>
+    <div class="wrapper">
+        <!-- Navbar -->
+        <nav class="nav d-flex align-items-center">
+            <div class="nav-logo">
+                <img src="/media/image/contact.png" alt="Logo" class="rounded-circle">
+            </div>
+
+            <div class="nav-title">
+                Fingerprint Based ATM System
+            </div>
+
+            <div class="nav-button">
+                <a href="\login\"><button class="btn btn-custom" id="loginbtn">Login</button></a>
+                <a href="\signup\"><button class="btn btn-custom" id="registerbtn">Signup</button></a>
+            </div>
+        </nav>
+
+        <!-- Signup Form Section -->
+        <div class="login">
+            <form action="addrecord2/" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <h1>Signup</h1>
+
+                <div class="signup-link">
+                    <p>Have an account? <a href="\login\">Login</a></p>
+                </div>
+
+                <div class="input-box">
+                    <input type="text" name="username" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="input-box">
+                    <input type="email" name="email" placeholder="Enter your Email" required>
+                </div>
+
+                <div class="input-box">
+                    <input type="password" name="pin" placeholder="Create a secure PIN" required>
+                </div>
+
+                <div class="input-box">
+                    <input type="password" name="confirm-pin" placeholder="Confirm your Pin" required>
+                </div>
+
+                <div class="input-box-input">
+                    <input type="file" name="fingerprint" accept="image/*, .bmp, .png, .jpg, .jpeg" required>
+                </div>
+
+                <button type="submit" class="btns">Signup</button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>
